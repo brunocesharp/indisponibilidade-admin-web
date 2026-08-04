@@ -1,0 +1,13 @@
+# ── Homologação — Portal Administrativo (rede interna) ───────────────────────
+services:
+  admin-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BUILD_CONFIG: homologacao
+    image: indisponibilidade-admin-web:homolog
+    container_name: indisponibilidade-admin-web-homolog
+    ports:
+      - "${ADMIN_WEB_PORT:-8082}:80"
+    restart: unless-stopped

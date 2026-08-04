@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { TceAuthenticationGuard, TceAuthorizationGuard } from '@tce/tce-proxy';
 
+import { ADMIN_GUARDS, ADMIN_ROUTE_DATA } from './core/guards/admin.guard';
+
 /**
  * Rotas do Portal Administrativo.
  * Todas as features exigem autenticação SSO; as administrativas exigem
@@ -15,6 +17,20 @@ export const routes: Routes = [
     data: {
       requiredRoles: ['PRT_SRV_ADMINISTRADORES'],
     },
+  },
+  {
+    path: 'servicos',
+    loadChildren: () => import('./features/servicos/servicos.routes').then((r) => r.servicosRoutes),
+    canActivate: [TceAuthenticationGuard, TceAuthorizationGuard],
+    data: {
+      requiredRoles: ['PRT_SRV_ADMINISTRADORES'],
+    },
+  },
+  {
+    path: 'relatorios',
+    loadChildren: () => import('./features/relatorios/relatorios.routes').then((r) => r.relatoriosRoutes),
+    canActivate: ADMIN_GUARDS,
+    data: ADMIN_ROUTE_DATA,
   },
   {
     path: 'acesso-negado',
