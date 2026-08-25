@@ -15,29 +15,7 @@ import { Servico } from '../../../../core/models/servico.model';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, FormsModule, MultiSelectModule],
-  template: `
-    <div class="flex flex-col gap-1">
-      <label for="pais" class="font-medium">Serviços pai (hierarquia)</label>
-      <p-multiSelect
-        inputId="pais"
-        [options]="opcoes"
-        [ngModel]="selecionados"
-        (ngModelChange)="onChange($event)"
-        optionLabel="nome"
-        optionValue="id"
-        [filter]="true"
-        [disabled]="disabled"
-        placeholder="Selecione um ou mais serviços pai"
-        emptyMessage="Nenhum serviço ativo disponível como pai"
-        styleClass="w-full"
-      >
-        <ng-template let-servico pTemplate="item">
-          <span>{{ servico.sigla }} — {{ servico.nome }}</span>
-        </ng-template>
-      </p-multiSelect>
-      <small class="text-gray-500">Um serviço pode ter múltiplos pais.</small>
-    </div>
-  `,
+  templateUrl: './hierarquia-selector.component.html',
 })
 export class HierarquiaSelectorComponent {
   /** Serviços ativos que podem ser selecionados como pai. */

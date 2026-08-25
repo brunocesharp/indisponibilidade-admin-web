@@ -8,11 +8,6 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-home',
   standalone: true,
-  template: `
-    <section class="flex flex-col gap-2">
-      <h1 class="text-2xl font-semibold">Monitoramento de Indisponibilidade</h1>
-      <p>Portal Administrativo — TCE-MG.</p>
-    </section>
-  `,
+  templateUrl: './home.component.html',
 })
 export class HomeComponent {}

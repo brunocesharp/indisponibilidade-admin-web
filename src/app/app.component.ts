@@ -13,20 +13,7 @@ import { TceAutenticacaoService } from '@tce/tce-proxy';
   selector: 'app-root',
   standalone: true,
   imports: [RouterOutlet, AsyncPipe, TceToolbarComponent, TceMenuComponent, TceFooterComponent],
-  template: `
-    <tce-toolbar (logout)="onLogout()"></tce-toolbar>
-    <tce-menu></tce-menu>
-
-    @if (loading$ | async) {
-      <div class="loading-overlay" aria-busy="true">Carregando…</div>
-    }
-
-    <main class="p-4">
-      <router-outlet></router-outlet>
-    </main>
-
-    <tce-footer></tce-footer>
-  `,
+  templateUrl: './app.component.html',
 })
 export class AppComponent {
   private readonly loadingService = inject(TceHttpLoadingService);

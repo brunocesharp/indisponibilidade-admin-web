@@ -1,0 +1,65 @@
+<p-dialog
+  [visible]="visible"
+  (visibleChange)="onVisibleChange($event)"
+  [modal]="true"
+  [style]="{ width: '640px' }"
+  [header]="modo === 'incluir' ? 'Incluir serviço' : 'Editar serviço'"
+  [draggable]="false"
+  [resizable]="false"
+>
+  <form [formGroup]="form" class="flex flex-col gap-4" (ngSubmit)="onSubmit()">
+    @if (modo === 'incluir') {
+      <div class="flex flex-col gap-1">
+        <label for="sistema" class="font-medium">Sistema (inventário do Portal)</label>
+        <p-select
+          inputId="sistema"
+          [options]="disponiveis"
+          formControlName="codSistema"
+          optionLabel="nome"
+          optionValue="codSistema"
+          [filter]="true"
+          placeholder="Selecione o sistema"
+          emptyMessage="Nenhum sistema disponível para inclusão"
+          styleClass="w-full"
+          (onChange)="onSistemaSelecionado($event.value)"
+        ></p-select>
+      </div>
+    } @else {
+      <div class="flex flex-col gap-1">
+        <span class="font-medium">Sistema</span>
+        <span>{{ form.get('sigla')?.value }} — {{ form.get('nome')?.value }}</span>
+      </div>
+    }
+
+    <div class="flex flex-col gap-1">
+      <label for="url" class="font-medium">URL do healthcheck</label>
+      <input
+        id="url"
+        type="text"
+        pInputText
+        formControlName="urlHealthcheck"
+        placeholder="https://sistema.tce.mg.gov.br/health"
+        class="w-full"
+      />
+      @if (urlInvalida) {
+        <small class="text-red-600">{{ mensagemUrl }}</small>
+      }
+    </div>
+
+    <app-hierarquia-selector
+      [opcoes]="servicosAtivosDisponiveis"
+      [selecionados]="idsPaisSelecionados"
+      (selecionadosChange)="onPaisChange($event)"
+    ></app-hierarquia-selector>
+  </form>
+
+  <ng-template pTemplate="footer">
+    <p-button label="Cancelar" severity="secondary" [text]="true" (onClick)="onCancelar()"></p-button>
+    <p-button
+      label="Salvar"
+      icon="pi pi-check"
+      [disabled]="form.invalid"
+      (onClick)="onSubmit()"
+    ></p-button>
+  </ng-template>
+</p-dialog>
