@@ -12,7 +12,7 @@ import {
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
-import { DropdownModule } from 'primeng/dropdown';
+import { SelectModule } from 'primeng/select';
 import { InputTextModule } from 'primeng/inputtext';
 
 import {
@@ -44,7 +44,7 @@ export interface SalvarServicoEvento {
     CommonModule,
     ReactiveFormsModule,
     DialogModule,
-    DropdownModule,
+    SelectModule,
     InputTextModule,
     ButtonModule,
     HierarquiaSelectorComponent,
@@ -63,7 +63,7 @@ export interface SalvarServicoEvento {
         @if (modo === 'incluir') {
           <div class="flex flex-col gap-1">
             <label for="sistema" class="font-medium">Sistema (inventário do Portal)</label>
-            <p-dropdown
+            <p-select
               inputId="sistema"
               [options]="disponiveis"
               formControlName="codSistema"
@@ -74,7 +74,7 @@ export interface SalvarServicoEvento {
               emptyMessage="Nenhum sistema disponível para inclusão"
               styleClass="w-full"
               (onChange)="onSistemaSelecionado($event.value)"
-            ></p-dropdown>
+            ></p-select>
           </div>
         } @else {
           <div class="flex flex-col gap-1">
