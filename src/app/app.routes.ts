@@ -11,6 +11,10 @@ import { ADMIN_GUARDS, ADMIN_ROUTE_DATA } from './core/guards/admin.guard';
  */
 export const routes: Routes = [
   {
+    path: 'login',
+    loadComponent: () => import('./features/login/login.component').then((c) => c.LoginComponent),
+  },
+  {
     path: 'home',
     loadComponent: () => import('./features/home/home.component').then((c) => c.HomeComponent),
     canActivate: [TceAuthenticationGuard, TceAuthorizationGuard],
