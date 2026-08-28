@@ -22,6 +22,6 @@ export class AppComponent {
   loading$ = this.loadingService.getLoad();
 
   onLogout(): void {
-    this.authService.logout().subscribe();
+    this.authService.logout();
   }
 }

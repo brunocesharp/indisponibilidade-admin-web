@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { TceAuthenticationGuard, TceAuthorizationGuard } from '@tce/tce-proxy';
+import { TceAuthenticationPrivateGuard, TceAuthorizationPrivateGuard } from '@tce/tce-proxy';
 
 import { ADMIN_GUARDS, ADMIN_ROUTE_DATA } from './core/guards/admin.guard';
 
@@ -13,7 +13,8 @@ export const routes: Routes = [
   {
     path: 'home',
     loadComponent: () => import('./features/home/home.component').then((c) => c.HomeComponent),
-    canActivate: [TceAuthenticationGuard, TceAuthorizationGuard],
+    canActivate: [TceAuthenticationPrivateGuard, TceAuthorizationPrivateGuard],
+    canActivateChild: [TceAuthenticationPrivateGuard, TceAuthorizationPrivateGuard],
     data: {
       requiredRoles: ['PRT_SRV_ADMINISTRADORES'],
     },
@@ -21,7 +22,8 @@ export const routes: Routes = [
   {
     path: 'servicos',
     loadChildren: () => import('./features/servicos/servicos.routes').then((r) => r.servicosRoutes),
-    canActivate: [TceAuthenticationGuard, TceAuthorizationGuard],
+    canActivate: [TceAuthenticationPrivateGuard, TceAuthorizationPrivateGuard],
+    canActivateChild: [TceAuthenticationPrivateGuard, TceAuthorizationPrivateGuard],
     data: {
       requiredRoles: ['PRT_SRV_ADMINISTRADORES'],
     },

@@ -5,7 +5,7 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 
 import { provideTceHttpErrorInterceptor } from '@tce/tce-http';
 import { provideTceAuthentication, TceMetodoAutenticacao, TceTipoAutenticacao } from '@tce/tce-proxy';
-import { provideTceCommonPipes, provideTceCommonServices, provideTceFormValidators } from '@tce/tce-utils';
+//import { provideTceCommonPipes, provideTceCommonServices, provideTceFormValidators } from '@tce/tce-utils';
 
 import { routes } from './app.routes';
 import { environment } from '../environments/environment';
@@ -32,24 +32,24 @@ export const appConfig: ApplicationConfig = {
       environment,
     ),
 
-    // 0.10 — Autenticação SSO corporativa (JWT) — apenas no Portal Administrativo
-    provideTceAuthentication({
-      method: TceMetodoAutenticacao.JWT,
-      type: TceTipoAutenticacao.CORPORATIVO,
-      endpoints: {
-        login: '/auth/login',
-        refresh: '/auth/refresh',
-        logout: '/auth/logout',
-        userInfo: '/auth/me',
-      },
-      storage: 'sessionStorage',
-      autoRefresh: true,
-      refreshThreshold: 300,
-    }),
+    // // 0.10 — Autenticação SSO corporativa (JWT) — apenas no Portal Administrativo
+    // provideTceAuthentication({
+    //   method: TceMetodoAutenticacao.JWT,
+    //   type: TceTipoAutenticacao.CORPORATIVO,
+    //   endpoints: {
+    //     login: '/auth/login',
+    //     refresh: '/auth/refresh',
+    //     logout: '/auth/logout',
+    //     userInfo: '/auth/me',
+    //   },
+    //   storage: 'sessionStorage',
+    //   autoRefresh: true,
+    //   refreshThreshold: 300,
+    // }),
 
-    // Utilitários corporativos
-    provideTceCommonServices(),
-    provideTceCommonPipes(),
-    provideTceFormValidators(),
+    // // Utilitários corporativos
+    // provideTceCommonServices(),
+    // provideTceCommonPipes(),
+    // provideTceFormValidators(),
   ],
 };

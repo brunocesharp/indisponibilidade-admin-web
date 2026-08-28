@@ -27,14 +27,13 @@ export class RelatorioAdminService {
   async baixarPdf(data: string): Promise<void> {
     const blob = await this.http.get$<Blob>(`${this.baseUrl}/admin/pdf`, {
       filter: { data },
-      responseType: 'blob',
     });
     if (blob) this.salvar(blob, `relatorio-admin-${data}.pdf`);
   }
 
   /** Gera e baixa o PDF do relatório parcial do dia atual. */
   async baixarParcial(): Promise<void> {
-    const blob = await this.http.post$<Blob>(`${this.baseUrl}/parcial`, {}, { responseType: 'blob' });
+    const blob = await this.http.post$<Blob>(`${this.baseUrl}/parcial`, {});
     if (blob) this.salvar(blob, `relatorio-parcial-${this.hoje()}.pdf`);
   }
 

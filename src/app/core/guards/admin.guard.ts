@@ -1,4 +1,4 @@
-import { TceAuthenticationGuard, TceAuthorizationGuard } from '@tce/tce-proxy';
+import { TceAuthenticationPrivateGuard, TceAuthorizationPrivateGuard } from '@tce/tce-proxy';
 
 /**
  * "AdminGuard" da aplicação — proteção de rotas restritas ao perfil Administrador (F7 / Cenário 3):
@@ -9,7 +9,7 @@ import { TceAuthenticationGuard, TceAuthorizationGuard } from '@tce/tce-proxy';
 export const PERFIL_ADMINISTRADOR = 'PRT_SRV_ADMINISTRADORES';
 
 /** Guards a aplicar em rotas administrativas. */
-export const ADMIN_GUARDS = [TceAuthenticationGuard, TceAuthorizationGuard];
+export const ADMIN_GUARDS = [TceAuthenticationPrivateGuard, TceAuthorizationPrivateGuard];
 
 /** `data` a aplicar em rotas administrativas (perfil exigido). */
 export const ADMIN_ROUTE_DATA = { requiredRoles: [PERFIL_ADMINISTRADOR] };
