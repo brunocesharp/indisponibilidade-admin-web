@@ -3,8 +3,8 @@ import { TceAuthenticationPrivateGuard, TceAuthorizationPrivateGuard } from '@tc
 /**
  * "AdminGuard" da aplicação — proteção de rotas restritas ao perfil Administrador (F7 / Cenário 3):
  * exige autenticação SSO e a claim `listaGruposSistema = PRT_SRV_ADMINISTRADORES`. A verificação da
- * claim é feita pelo `TceAuthorizationGuard` corporativo com base em `data.requiredRoles`; usuário
- * não autenticado é redirecionado ao login do Portal pelo `TceAuthenticationGuard`.
+ * claim é feita pelo `TceAuthorizationPrivateGuard` corporativo com base em `data.requiredRoles`;
+ * usuário não autenticado é redirecionado ao login do Portal pelo `TceAuthenticationPrivateGuard`.
  */
 export const PERFIL_ADMINISTRADOR = 'PRT_SRV_ADMINISTRADORES';
 
