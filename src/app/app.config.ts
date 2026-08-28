@@ -4,7 +4,7 @@ import { provideRouter } from '@angular/router';
 import { provideAnimations } from '@angular/platform-browser/animations';
 
 import { provideTceHttpErrorInterceptor } from '@tce/tce-http';
-import { provideTceAuthentication, TceMetodoAutenticacao, TceTipoAutenticacao } from '@tce/tce-proxy';
+import { provideTceAuthentication } from '@tce/tce-proxy';
 import { provideTceCommonPipes, provideTceCommonServices, provideTceFormValidators } from '@tce/tce-utils';
 
 import { routes } from './app.routes';
@@ -32,20 +32,16 @@ export const appConfig: ApplicationConfig = {
       environment,
     ),
 
-    // 0.10 — Autenticação SSO corporativa (JWT) — apenas no Portal Administrativo
-    provideTceAuthentication({
-      method: TceMetodoAutenticacao.JWT,
-      type: TceTipoAutenticacao.CORPORATIVO,
-      endpoints: {
-        login: '/auth/login',
-        refresh: '/auth/refresh',
-        logout: '/auth/logout',
-        userInfo: '/auth/me',
+    // 0.10 — Autenticação SSO corporativa (AD) — apenas no Portal Administrativo
+    provideTceAuthentication(
+      {
+        rotaRedirecionamentoQuandoNaoAutorizado: ['/login'],
+        incluirInterceptorPrivado: true,
+        incluirInterceptorPublico: false,
+        rotasParaDesconsiderarNoInterceptorPublico: [],
       },
-      storage: 'sessionStorage',
-      autoRefresh: true,
-      refreshThreshold: 300,
-    }),
+      environment,
+    ),
 
     // Utilitários corporativos
     provideTceCommonServices(),
