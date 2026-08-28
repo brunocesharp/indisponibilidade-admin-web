@@ -1,0 +1,39 @@
+<tce-toolbar
+  classe="bg-primary-200 text-white w-full fixed top-0 left-0 shadow-2 z-[10] toolbar-gradient"
+  classeUsuarioMobile="flex align-items-center"
+  logoSrc="assets/img/logo-tcemg.png"
+  logoClasse="cursor-pointer"
+  logoMobileSrc="assets/img/logo-tcemg.png"
+  logoMobileClasse="logo-mobile cursor-pointer"
+  iconeBotaoMenuMobile="pi pi-th-large"
+  iconeBotaoMenuUsuarioMobile="pi pi-angle-down"
+  iconeBotaoSair="pi pi-sign-out"
+  [propriedadesBotaoMenuMobile]="{ severity: 'secondary', rounded: true, text: true }"
+  [propriedadesMenuUsuarioMobile]="{ severity: 'secondary', rounded: true, text: true }"
+  [propriedadesBotaoSair]="{ severity: 'secondary', rounded: true, text: true }"
+  [templateUsuarioDesktop]="templateUsuarioDesktop"
+  [templateUsuarioMobile]="templateUsuarioMobile"
+  [templateMenuUsuarioMobile]="templateMenuUsuarioMobile"
+  (logout)="sair()"
+></tce-toolbar>
+
+<ng-template #templateUsuarioDesktop>
+  <label for="" class="text-black font-bold mt-3"
+    >{{ this.usuarioLogado?.nome }}<span>{{ this.usuarioLogado?.perfis }}</span
+    ><span>{{ this.usuarioLogado?.orgao?.nomeOrgao }}</span></label
+  >
+  <div class="tce-mask-profile">
+    <img alt="" [src]="usuarioLogado?.foto?.content" class="border-circle" />
+  </div>
+</ng-template>
+
+<ng-template #templateUsuarioMobile>
+  <div class="tce-mask-profile">
+    <img alt="" [src]="usuarioLogado?.foto?.content" class="border-circle" />
+  </div>
+</ng-template>
+
+<ng-template #templateMenuUsuarioMobile>
+  <span>Opções genericas</span>
+  <br />
+</ng-template>

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/acesso-negado/acesso-negado.component.ts", "src/app/acesso-negado/acesso-negado.component.html"],
+  "sourcesContent": ["import { Component } from '@angular/core';\r\n\r\n@Component({\r\n  selector: 'app-acesso-negado',\r\n  standalone: true,\r\n  templateUrl: './acesso-negado.component.html',\r\n})\r\nexport class AcessoNegadoComponent {}\r\n", "<section class=\"flex flex-col items-center gap-2 py-16\">\r\n  <h1 class=\"text-2xl font-semibold\">Acesso negado</h1>\r\n  <p>Você não possui o perfil necessário (PRT_SRV_ADMINISTRADORES) para acessar este portal.</p>\r\n</section>\r\n"],
+  "mappings": ";;;;;;;;;;;AAOM,IAAO,wBAAP,MAAO,uBAAqB;;qCAArB,wBAAqB;EAAA;yEAArB,wBAAqB,WAAA,CAAA,CAAA,mBAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,GAAA,QAAA,YAAA,gBAAA,SAAA,OAAA,GAAA,CAAA,GAAA,YAAA,eAAA,CAAA,GAAA,UAAA,SAAA,+BAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACPlC,MAAA,4BAAA,GAAA,WAAA,CAAA,EAAwD,GAAA,MAAA,CAAA;AACnB,MAAA,iBAAA,GAAA,eAAA;AAAa,MAAA,0BAAA;AAChD,MAAA,4BAAA,GAAA,GAAA;AAAG,MAAA,iBAAA,GAAA,kGAAA;AAAuF,MAAA,0BAAA,EAAI;;;;;sEDKnF,uBAAqB,CAAA;UALjC;uBACW,qBAAmB,YACjB,MAAI,UAAA,qPAAA,CAAA;;;;6EAGL,uBAAqB,EAAA,WAAA,yBAAA,UAAA,oDAAA,YAAA,EAAA,CAAA;AAAA,GAAA;",
+  "names": []
+}

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Declaração XML padrão indicando versão e charset -->
+
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1">
+    <!--
+        Raiz da configuração web. Define namespaces, schema e versão do Jakarta EE.
+        O schemaLocation indica ao servidor qual XSD usar para validar o arquivo.
+    -->
+
+    <!--
+        ========================================
+        FILTRO 1: httpHeaderSecurity
+        ========================================
+        Adiciona cabeçalhos HTTP de segurança em todas as requisições.
+        Protege contra ataques comuns como clickjacking, XSS e man-in-the-middle.
+    -->
+    <filter>
+        <!-- Início da definição de um filtro -->
+        <filter-name>httpHeaderSecurity</filter-name>
+        <!-- Nome do filtro (referenciado depois no filter-mapping) -->
+
+        <filter-class>org.apache.catalina.filters.HttpHeaderSecurityFilter</filter-class>
+        <!-- Classe do filtro: filtro nativo do Tomcat que adiciona cabeçalhos de segurança -->
+
+        <!-- Permite que o filtro processe requisições assíncronas -->
+        <async-supported>true</async-supported>
+
+        <!--
+            HSTS (HTTP Strict Transport Security)
+            Força o navegador a usar APENAS HTTPS para acessar o site.
+            Previne ataques man-in-the-middle ao impedir downgrade para HTTP.
+        -->
+        <init-param>
+            <param-name>hstsEnabled</param-name>
+            <param-value>true</param-value>
+            <!-- Ativa o HSTS -->
+        </init-param>
+
+        <init-param>
+            <param-name>hstsMaxAgeSeconds</param-name>
+            <param-value>31536000</param-value>
+            <!-- 31536000 segundos = 1 ano -->
+            <!-- Tempo que o navegador deve forçar HTTPS (1 ano em segundos) -->
+        </init-param>
+
+        <init-param>
+            <param-name>hstsIncludeSubDomains</param-name>
+            <param-value>true</param-value>
+            <!-- Aplica HSTS também aos subdomínios -->
+        </init-param>
+
+        <!--
+            Proteção contra Clickjacking (X-Frame-Options)
+            Impede que o site seja incorporado em iframes de outros domínios.
+            SAMEORIGIN permite iframe apenas do mesmo domínio.
+            Previne que atacantes sobreponham elementos invisíveis para enganar usuários.
+        -->
+        <init-param>
+            <param-name>antiClickJackingEnabled</param-name>
+            <param-value>true</param-value>
+            <!-- Ativa o cabeçalho X-Frame-Options -->
+        </init-param>
+
+        <init-param>
+            <param-name>antiClickJackingOption</param-name>
+            <param-value>SAMEORIGIN</param-value>
+            <!-- Alternativas: DENY (nunca permite iframe) ou ALLOW-FROM uri -->
+            <!-- Permite que a página seja carregada em iframe apenas no mesmo domínio -->
+        </init-param>
+
+        <!--
+            X-Content-Type-Options: nosniff
+            Impede que o navegador "adivinhe" o tipo MIME de arquivos.
+            Força o navegador a respeitar o Content-Type declarado pelo servidor.
+            Previne ataques onde arquivos maliciosos são interpretados como scripts.
+        -->
+        <init-param>
+            <param-name>blockContentTypeSniffingEnabled</param-name>
+            <param-value>true</param-value>
+            <!-- Envia X-Content-Type-Options: nosniff -->
+            <!-- Bloqueia tentativa de sniffing do tipo de conteúdo por navegadores -->
+        </init-param>
+
+    </filter>
+
+
+
+    <!-- ========================================
+         SEÇÃO 2: MAPEAMENTO DE FILTROS
+         Define quais URLs cada filtro intercepta
+         ======================================== -->
+
+    <!--
+        Mapeia o filtro httpHeaderSecurity para TODAS as URLs da aplicação (/*).
+        REQUEST indica que o filtro será aplicado em requisições normais.
+    -->
+    <filter-mapping>
+        <filter-name>httpHeaderSecurity</filter-name>
+        <url-pattern>/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+    </filter-mapping>
+
+    <!-- ========================================
+         SEÇÃO 3: CONFIGURAÇÕES GERAIS
+         ======================================== -->
+
+    <!-- Define qual arquivo será carregado por padrão quando acessar a raiz da aplicação -->
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+    <!--
+        Redireciona erros 404 (página não encontrada) para index.html
+        ESSENCIAL para Angular SPA: permite que o roteamento client-side funcione.
+    -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/index.html</location>
+    </error-page>
+
+</web-app>
