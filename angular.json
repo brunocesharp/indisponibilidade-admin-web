@@ -5,6 +5,11 @@
   "projects": {
     "monitoramento-indisponibilidade": {
       "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
@@ -38,18 +43,10 @@
               }
             ],
             "styles": [
-              "src/styles.css",
-              "https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css",
-              "https://cdn-uicons.flaticon.com/uicons-regular-straight/css/uicons-regular-straight.css",
-              "https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css",
-              "https://cdn-uicons.flaticon.com/uicons-bold-straight/css/uicons-bold-straight.css",
-              "https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css",
-              "https://cdn-uicons.flaticon.com/uicons-thin-rounded/css/uicons-thin-rounded.css",
-              "https://cdn-uicons.flaticon.com/uicons-thin-straight/css/uicons-thin-straight.css",
               "src/assets/scss/app.scss",
-              "src/assets/fonts/portalServicos/portalServicos.css",
               "node_modules/@flaticon/flaticon-uicons/css/all/all.css",
-              "node_modules/@tce/tce-utils/tce-layout.scss"
+              "node_modules/@tce/tce-utils/tce-layout.scss",
+              "src/styles.scss"
             ]
           },
           "configurations": {

@@ -14,14 +14,9 @@ import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { SelectModule } from 'primeng/select';
 import { InputTextModule } from 'primeng/inputtext';
-
-import {
-  EditarServicoRequest,
-  IncluirServicoRequest,
-  Servico,
-  SistemaDisponivel,
-} from '../../../core/models/servico.model';
+import { IncluirServicoRequest, EditarServicoRequest, Servico, SistemaDisponivel } from '../../../../core/models/servico.model';
 import { HierarquiaSelectorComponent } from '../components/hierarquia-selector/hierarquia-selector.component';
+
 
 /** Formato do evento de salvamento emitido pelo formulário. */
 export interface SalvarServicoEvento {

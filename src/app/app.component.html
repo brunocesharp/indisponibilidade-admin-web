@@ -1,12 +1,35 @@
-<tce-toolbar (logout)="onLogout()"></tce-toolbar>
-<tce-menu></tce-menu>
+<div
+  [style.display]="exibirloading ? 'flex' : 'none'"
+  class="fixed inset-0 z-[9999999999999999] items-center justify-center bg-white/75"
+>
+  <div class="flex flex-col items-center loading-animate">
+    <div class="w-[140px] mb-4">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212.02 152.91" class="w-full h-auto overflow-visible">
+        <g class="loading-pulse-gray">
+          <path
+            class="loading-cls-1"
+            d="M50.6,0c-4.37,12.9-8.81,25.8-13.21,38.74-4.41,12.96-8.87,26-13.35,39.05-4.45,13.1-8.93,26.21-13.41,39.35-3.52,10.34-7.06,20.7-10.63,31.07,22.94-12.68,59.98-20.93,101.78-20.93,46.75,0,87.56,10.31,109.33,25.62l.91-.02c-15.25-14.46-30.16-28.56-44.7-42.35-14.18-13.45-28.05-26.57-41.6-39.42-13.23-12.52-26.2-24.78-38.82-36.75C74.55,22.66,62.43,11.22,50.6,0"
+          ></path>
+        </g>
+        <g class="loading-pulse-red">
+          <path
+            class="loading-cls-2"
+            d="M68.53,4.54c-3.19,9.41-6.43,18.83-9.64,28.27-3.22,9.46-6.47,18.98-9.74,28.5-3.24,9.56-6.52,19.13-9.78,28.72-2.57,7.55-5.15,15.1-7.75,22.67,16.74-9.25,43.77-15.27,74.27-15.27,34.11,0,63.89,7.52,79.78,18.69h.66c-11.13-10.56-22.01-20.86-32.62-30.92-10.35-9.81-20.47-19.39-30.36-28.77-9.65-9.14-19.12-18.08-28.33-26.82-9.01-8.54-17.85-16.89-26.49-25.08"
+          ></path>
+        </g>
+      </svg>
+    </div>
+    <p class="text-2xl text-gray-800">Carregando</p>
+    <div class="flex gap-[10px] mt-[18px]">
+      <span class="w-[10px] h-[10px] rounded-full bg-gray-800/70 loading-dot"></span>
+      <span class="w-[10px] h-[10px] rounded-full bg-gray-800/70 loading-dot"></span>
+      <span class="w-[10px] h-[10px] rounded-full bg-gray-800/70 loading-dot"></span>
+    </div>
+  </div>
+</div>
 
-@if (loading$ | async) {
-  <div class="loading-overlay" aria-busy="true">Carregando…</div>
-}
+<p-confirmDialog [draggable]="false" [closable]="true"></p-confirmDialog>
 
-<main class="p-4">
-  <router-outlet></router-outlet>
-</main>
+<p-toast></p-toast>
 
-<tce-footer></tce-footer>
+<router-outlet></router-outlet>

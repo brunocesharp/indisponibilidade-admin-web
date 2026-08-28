@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RelatorioAdmin } from '../../../../core/models/relatorio-admin.model';
 
-import { RelatorioAdmin } from '../../../core/models/relatorio-admin.model';
 
 /**
  * Componente de apresentação (OnPush) do relatório do administrador: sistemas com hierarquia (pais),

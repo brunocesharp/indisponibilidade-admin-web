@@ -2,9 +2,9 @@ import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-import { RelatorioAdminConsulta } from '../../../core/models/relatorio-admin.model';
-import { RelatorioAdminService } from '../../../core/services/relatorio-admin.service';
 import { RelatorioAdminViewComponent } from '../relatorio-admin-view/relatorio-admin-view.component';
+import { RelatorioAdminConsulta } from '../../../../core/models/relatorio-admin.model';
+import { RelatorioAdminService } from '../../../../core/services/relatorio-admin.service';
 
 /**
  * Componente inteligente (Smart) da consulta de relatórios do administrador (F7). Consulta por data

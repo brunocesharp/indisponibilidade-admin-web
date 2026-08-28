@@ -1,0 +1,26 @@
+@use 'sass:map';
+@use 'tailwindcss';
+@use 'primeicons/primeicons.css';
+@use '@tce/tce-utils/tce-layout.scss' as tce-base-layout;
+
+$cores-projeto: (
+  'primary': #2a57eb,
+  'primary-light': #b5cfff,
+  'primary-dark': #14326b,
+  'secondary': #7541c7,
+  'success': #0aff99,
+  'info': #0ea5e9,
+  'warn': #f59e0b,
+  'danger': #ef4444,
+  'help': #a855f7,
+  'contrast': #3f3f46,
+);
+$cores-merged: map.merge(tce-base-layout.$cores-base, $cores-projeto);
+
+@include tce-base-layout.generate-colors($cores-merged);
+
+/* stylelint-disable-next-line scss/at-rule-no-unknown */
+@plugin "tailwindcss-primeui";
+
+// Este arquivo é destinado apenas a configurações genéricas relacionadas ao tema da aplicação.
+// Para layouts específicos de componentes, crie um arquivo scss separado e caso seja gerenciado para o projeto, utilize o app.scss.

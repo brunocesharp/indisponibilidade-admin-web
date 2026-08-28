@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MultiSelectModule } from 'primeng/multiselect';
+import { Servico } from '../../../../../core/models/servico.model';
 
-import { Servico } from '../../../../core/models/servico.model';
 
 /**
  * Componente de apresentação (OnPush) para seleção de serviços pai na hierarquia (RN-1.4).

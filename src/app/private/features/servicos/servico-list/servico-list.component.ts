@@ -8,9 +8,9 @@ import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
 
-import { STATUS_SERVICO_LABEL, Servico, StatusServico } from '../../../core/models/servico.model';
-import { ServicoStateService } from '../../../core/services/servico-state.service';
 import { ServicoFormComponent, SalvarServicoEvento } from '../servico-form/servico-form.component';
+import { ServicoStateService } from '../../../../core/services/servico-state.service';
+import { Servico, StatusServico, STATUS_SERVICO_LABEL } from '../../../../core/models/servico.model';
 
 /**
  * Componente inteligente (Smart) da tela de Gerenciamento de Serviços Monitorados (F1).

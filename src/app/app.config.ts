@@ -1,51 +1,61 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { provideRouter } from '@angular/router';
-import { provideAnimations } from '@angular/platform-browser/animations';
-
+import { registerLocaleData } from '@angular/common';
+import ptBr from '@angular/common/locales/pt';
+import { ApplicationConfig } from '@angular/core';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import Lara from '@primeuix/themes/lara';
 import { provideTceHttpErrorInterceptor } from '@tce/tce-http';
 import { provideTceAuthentication } from '@tce/tce-proxy';
-//import { provideTceCommonPipes, provideTceCommonServices, provideTceFormValidators } from '@tce/tce-utils';
-
-import { routes } from './app.routes';
+import { TCE_COMMON_PROVIDERS, provideTceMensagemServiceConfig } from '@tce/tce-utils';
+import { providePrimeNG } from 'primeng/config';
 import { environment } from '../environments/environment';
+import { routes } from './app.routes';
 
-/**
- * Portal Administrativo — rede interna, autenticado via SSO (tce-proxy).
- * O interceptor de erros HTTP padronizado (0.11) e a autenticação JWT (0.10)
- * são fornecidos pelas bibliotecas corporativas.
- */
+registerLocaleData(ptBr);
+
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes),
-    provideAnimations(),
-    provideHttpClient(withInterceptorsFromDi()),
-
-    // 0.11 — Interceptor global de erros HTTP + console em dev (tce-http)
-    provideTceHttpErrorInterceptor(
-      {
-        tempoDeVidaMensagemInterceptorError: 5000,
-        incluirInterceptorMensagemError: true,
-        incluirInterceptorConsoleError: !environment.production,
-      },
-      environment,
-    ),
-
-    // 0.10 — Autenticação SSO corporativa (AD) — apenas no Portal Administrativo
+    TCE_COMMON_PROVIDERS,
+    provideTceMensagemServiceConfig({
+      limparMensagensToastAlterarRota: true,
+    }),
     provideTceAuthentication(
       {
-        rotaRedirecionamentoQuandoNaoAutorizado: ['/login'],
         incluirInterceptorPrivado: true,
+        incluirMensagemQueryParamsNoRedirecionamentoQuandoNaoAutorizado: false,
+        urlRedirecionamentoQuandoNaoAutorizado: undefined,
+        rotaRedirecionamentoQuandoNaoAutorizado: ['login'],
         incluirInterceptorPublico: false,
         rotasParaDesconsiderarNoInterceptorPublico: [],
       },
-      environment,
+      environment
     ),
-
-    // // Utilitários corporativos
-    // provideTceCommonServices(),
-    // provideTceCommonPipes(),
-    // provideTceFormValidators(),
+    provideTceHttpErrorInterceptor(
+      {
+        incluirInterceptorMensagemError: true,
+        incluirInterceptorConsoleError: true,
+        tempoDeVidaMensagemInterceptorError: 3000,
+      },
+      environment
+    ),
+    provideRouter(
+      routes,
+      withInMemoryScrolling({
+        scrollPositionRestoration: 'top',
+        anchorScrolling: 'enabled',
+      })
+    ),
+    providePrimeNG({
+      ripple: true,
+      theme: {
+        preset: Lara,
+        options: {
+          darkModeSelector: 'none',
+          cssLayer: {
+            name: 'primeng',
+            order: 'theme, base, primeng',
+          },
+        },
+      },
+    }),
   ],
 };

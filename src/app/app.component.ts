@@ -1,27 +1,37 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { AsyncPipe } from '@angular/common';
-import { TceFooterComponent, TceMenuComponent, TceToolbarComponent } from '@tce/tce-components';
+import { TranslateService } from '@ngx-translate/core';
 import { TceHttpLoadingService } from '@tce/tce-http';
-import { TceAutenticacaoService } from '@tce/tce-proxy';
-
-/**
- * Shell do Portal Administrativo: layout corporativo (toolbar + menu + footer)
- * com indicador de loading centralizado (tce-http).
- */
+import { PrimeNG } from 'primeng/config';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { ToastModule } from 'primeng/toast';
+import { PrimeNgTranslations } from '../assets/i18n/comum/primeNg';
+import { Translate } from '../assets/i18n/translate';
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet, AsyncPipe, TceToolbarComponent, TceMenuComponent, TceFooterComponent],
+  imports: [RouterOutlet, ConfirmDialogModule, ToastModule],
   templateUrl: './app.component.html',
 })
-export class AppComponent {
-  private readonly loadingService = inject(TceHttpLoadingService);
-  private readonly authService = inject(TceAutenticacaoService);
-
-  loading$ = this.loadingService.getLoad();
-
-  onLogout(): void {
-    this.authService.logout();
+export class App implements OnInit {
+  private changeDetectorRef = inject(ChangeDetectorRef);
+  private tceHttpLoadingService = inject(TceHttpLoadingService);
+  private translateService = inject(TranslateService);
+  private primeNG = inject(PrimeNG);
+  public exibirloading = false;
+  ngOnInit(): void {
+    this.loading();
+    this.configuracaoTranslate();
+  }
+  public loading(): void {
+    this.tceHttpLoadingService.getLoad().subscribe((load) => {
+      this.exibirloading = load;
+      this.changeDetectorRef.detectChanges();
+    });
+  }
+  private configuracaoTranslate(): void {
+    this.translateService.setTranslation('pt-Br', Translate);
+    this.translateService.use('pt-Br');
+    this.primeNG.setTranslation(PrimeNgTranslations.primeng);
   }
 }
+ 
