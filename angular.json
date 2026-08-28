@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "portal-administrativo": {
+    "monitoramento-indisponibilidade": {
       "projectType": "application",
       "root": "",
       "sourceRoot": "src",
@@ -12,25 +12,48 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist/portal-administrativo",
-            "index": "src/index.html",
+            "allowedCommonJsDependencies": ["quill-delta"],
             "browser": "src/main.ts",
+            "outputPath": "dist/monitoramento-indisponibilidade",
+            "index": "src/index.html",
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
-            "assets": [{ "glob": "**/*", "input": "public" }],
-            "styles": ["src/styles.css"]
+            "assets": [
+              "src/favicon.ico",
+              "src/assets",
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "src/assets/i18n/"
+              },
+              {
+                "glob": "versao.json",
+                "input": "",
+                "output": "assets"
+              },
+              {
+                "glob": "**/*",
+                "input": "node_modules/@tce/tce-utils/WEB-INF",
+                "output": "WEB-INF"
+              }
+            ],
+            "styles": [
+              "src/styles.css",
+              "https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css",
+              "https://cdn-uicons.flaticon.com/uicons-regular-straight/css/uicons-regular-straight.css",
+              "https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css",
+              "https://cdn-uicons.flaticon.com/uicons-bold-straight/css/uicons-bold-straight.css",
+              "https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css",
+              "https://cdn-uicons.flaticon.com/uicons-thin-rounded/css/uicons-thin-rounded.css",
+              "https://cdn-uicons.flaticon.com/uicons-thin-straight/css/uicons-thin-straight.css",
+              "src/assets/scss/app.scss",
+              "src/assets/fonts/portalServicos/portalServicos.css",
+              "node_modules/@flaticon/flaticon-uicons/css/all/all.css",
+              "node_modules/@tce/tce-utils/tce-layout.scss"
+            ]
           },
           "configurations": {
-            "homologacao": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.homolog.ts"
-                }
-              ],
-              "outputHashing": "all"
-            },
-            "producao": {
+            "prod": {
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -38,24 +61,85 @@
                 }
               ],
               "budgets": [
-                { "type": "initial", "maximumWarning": "1MB", "maximumError": "2MB" }
+                { 
+                  "type": "initial",
+                  "maximumWarning": "3MB",
+                  "maximumError": "5MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "8MB",
+                  "maximumError": "16MB"
+                }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "optimization": true,
+              "aot": true,
+              "outputPath": "Deployments/PROD/"
             },
-            "development": {
+            "hml": {
+              "aot": true,
+              "outputPath": "Deployments/HML/",
+              "baseHref": "/",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.hml.ts"
+                }
+              ]
+            },
+            "dev": {
+              "aot": true,
+              "outputPath": "Deployments/DEV/",
+              "baseHref": "/",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.dev.ts"
+                }
+              ]
+            },
+            "qa": {
+              "aot": true,
+              "outputPath": "Deployments/QA/",
+              "baseHref": "/",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.qa.ts"
+                }
+              ]
+            },
+            "local": {
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
             }
           },
-          "defaultConfiguration": "producao"
+          "defaultConfiguration": "local"
         },
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
-            "development": { "buildTarget": "portal-administrativo:build:development" }
+            "prod": { "buildTarget": "monitoramento-indisponibilidade:build:prod" },
+            "dev":  { "buildTarget": "monitoramento-indisponibilidade:build:dev" },
+            "qa":   { "buildTarget": "monitoramento-indisponibilidade:build:qa" },
+            "hml":  { "buildTarget": "monitoramento-indisponibilidade:build:hml" },
+            "local":{ "buildTarget": "monitoramento-indisponibilidade:build:local" }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "local"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n",
+          "options": {
+            "buildTarget": "dev:build"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
+          }
         },
         "test": {
           "builder": "@angular/build:karma",
@@ -67,5 +151,9 @@
         }
       }
     }
+  },
+  "cli": {
+    "schematicCollections": ["angular-eslint"],
+    "analytics": false
   }
 }
