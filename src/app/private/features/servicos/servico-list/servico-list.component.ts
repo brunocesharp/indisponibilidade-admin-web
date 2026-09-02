@@ -1,8 +1,15 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { BehaviorSubject, Observable, combineLatest } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { ButtonModule } from 'primeng/button';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ConfirmationService, MessageService } from 'primeng/api';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
+import { InputTextModule } from 'primeng/inputtext';
+import { SelectModule } from 'primeng/select';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
@@ -11,6 +18,9 @@ import { TooltipModule } from 'primeng/tooltip';
 import { ServicoFormComponent, SalvarServicoEvento } from '../servico-form/servico-form.component';
 import { ServicoStateService } from '../../../../core/services/servico-state.service';
 import { Servico, StatusServico, STATUS_SERVICO_LABEL } from '../../../../core/models/servico.model';
+
+/** Opção de filtro por status: inclui "TODOS" além dos status de ciclo de vida do serviço. */
+type FiltroStatus = StatusServico | 'TODOS';
 
 /**
  * Componente inteligente (Smart) da tela de Gerenciamento de Serviços Monitorados (F1).
@@ -23,12 +33,17 @@ import { Servico, StatusServico, STATUS_SERVICO_LABEL } from '../../../../core/m
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,
+    FormsModule,
     TableModule,
     TagModule,
     ButtonModule,
     ConfirmDialogModule,
     ToastModule,
     TooltipModule,
+    IconFieldModule,
+    InputIconModule,
+    InputTextModule,
+    SelectModule,
     ServicoFormComponent,
   ],
   providers: [ConfirmationService, MessageService],
@@ -42,8 +57,46 @@ export class ServicoListComponent implements OnInit {
   formVisivel = false;
   servicoEmEdicao: Servico | null = null;
 
+  /** Opções do filtro de status, na mesma ordem exibida no protótipo (Todos, Ativo, Inativo, Removido). */
+  readonly opcoesStatus: { label: string; value: FiltroStatus }[] = [
+    { label: 'Todos', value: 'TODOS' },
+    { label: 'Ativo', value: 'A' },
+    { label: 'Inativo', value: 'I' },
+    { label: 'Removido', value: 'R' },
+  ];
+
+  readonly filtroTexto$ = new BehaviorSubject<string>('');
+  readonly filtroStatus$ = new BehaviorSubject<FiltroStatus>('TODOS');
+
+  /** Serviços exibidos na tabela, após aplicar os filtros de busca (nome/sigla) e status. */
+  readonly servicosFiltrados$: Observable<Servico[]> = combineLatest([
+    this.state.servicos$,
+    this.filtroTexto$,
+    this.filtroStatus$,
+  ]).pipe(map(([servicos, texto, status]) => this.filtrar(servicos, texto, status)));
+
   async ngOnInit(): Promise<void> {
     await Promise.all([this.state.carregarServicos(), this.state.carregarDisponiveis()]);
+  }
+
+  onFiltroTextoChange(texto: string): void {
+    this.filtroTexto$.next(texto);
+  }
+
+  onFiltroStatusChange(status: FiltroStatus): void {
+    this.filtroStatus$.next(status);
+  }
+
+  private filtrar(servicos: Servico[], texto: string, status: FiltroStatus): Servico[] {
+    const termo = texto.trim().toLowerCase();
+    return servicos.filter((servico) => {
+      const combinaTexto =
+        !termo ||
+        servico.nome.toLowerCase().includes(termo) ||
+        servico.sigla.toLowerCase().includes(termo);
+      const combinaStatus = status === 'TODOS' || servico.status === status;
+      return combinaTexto && combinaStatus;
+    });
   }
 
   rotuloStatus(status: StatusServico): string {
