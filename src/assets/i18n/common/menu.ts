@@ -1,0 +1,20 @@
+export const Menu = {
+  MENU: {
+    MENU001: 'TCE HTTP',
+    MENU002: 'TCE UTILS',
+    MENU003: 'Pipes',
+    MENU004: 'Services',
+    MENU005: 'Directives',
+    MENU006: 'TCE COMPONENTS',
+    MENU007: 'Form',
+    MENU008: 'Form-service',
+    MENU009: 'Icons',
+    MENU010: 'File Upload',
+    MENU011: 'TCE PROXY',
+    MENU012: 'Authentication',
+    MENU013: 'Authorization',
+    MENU014: 'Authorization Directive',
+    MENU015: 'Breadcrumb',
+    MENU016: 'TCE PROXY ADM',
+  },
+};

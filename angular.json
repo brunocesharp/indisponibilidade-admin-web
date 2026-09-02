@@ -17,29 +17,21 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "allowedCommonJsDependencies": ["quill-delta"],
             "browser": "src/main.ts",
-            "outputPath": "dist/monitoramento-indisponibilidade",
-            "index": "src/index.html",
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "allowedCommonJsDependencies": ["quill-delta"],
             "assets": [
-              "src/favicon.ico",
-              "src/assets",
               {
                 "glob": "**/*",
                 "input": "src/assets",
-                "output": "src/assets/i18n/"
+                "output": "assets"
               },
               {
                 "glob": "versao.json",
                 "input": "",
                 "output": "assets"
-              },
-              {
-                "glob": "**/*",
-                "input": "node_modules/@tce/tce-utils/WEB-INF",
-                "output": "WEB-INF"
               }
             ],
             "styles": [
@@ -58,15 +50,15 @@
                 }
               ],
               "budgets": [
-                { 
+                {
                   "type": "initial",
                   "maximumWarning": "3MB",
                   "maximumError": "5MB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "8MB",
-                  "maximumError": "16MB"
+                  "maximumWarning": "8kB",
+                  "maximumError": "16kB"
                 }
               ],
               "outputHashing": "all",
@@ -113,7 +105,7 @@
               "sourceMap": true
             }
           },
-          "defaultConfiguration": "local"
+          "defaultConfiguration": "prod"
         },
         "serve": {
           "builder": "@angular/build:dev-server",
@@ -127,23 +119,12 @@
           "defaultConfiguration": "local"
         },
         "extract-i18n": {
-          "builder": "@angular/build:extract-i18n",
-          "options": {
-            "buildTarget": "dev:build"
-          }
+          "builder": "@angular/build:extract-i18n"
         },
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
             "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
-          }
-        },
-        "test": {
-          "builder": "@angular/build:karma",
-          "options": {
-            "tsConfig": "tsconfig.spec.json",
-            "polyfills": ["zone.js", "zone.js/testing"],
-            "styles": ["src/styles.css"]
           }
         }
       }

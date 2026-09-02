@@ -1,8 +1,7 @@
 {
   "name": "monitoramento-indisponibilidade",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Portal Administrativo — Monitoramento de Indisponibilidade (TCE-MG). Rede interna, autenticado via SSO.",
+  "version": "1.0.0",
+  "description": "Portal Administrativo — Monitoramento de Indisponibilidade (TCE-MG).",
   "scripts": {
     "ng": "ng",
     "preinstall": "npm run verificar:ambiente && npm run verificar:pacotes-tce",
@@ -27,10 +26,9 @@
     "verificar:pacotes-tce": "node tce-executar-script.js tce-verificar-pacotes.js",
     "verificar": "prettier --check . && eslint \"**/*.ts\" --max-warnings 0 && stylelint \"**/*.scss\" --max-warnings 0 && ng lint",
     "verificar:staged": "lint-staged",
-    "formatar": "prettier --write .",
-    "e.l": "ng serve --c=local ",
-    "e.h": "ng serve --c=hml"
+    "formatar": "prettier --write ."
   },
+  "private": true,
   "dependencies": {
     "@angular/animations": "^20.3.9",
     "@angular/cdk": "^20.2.11",
@@ -58,7 +56,6 @@
     "hammerjs": "^2.0.8",
     "lodash": "^4.17.21",
     "ngx-mask": "^20.0.3",
-    "npm": "^10.9.3",
     "postcss": "^8.5.6",
     "primeicons": "^7.0.0",
     "primeng": "^20.3.0",
@@ -79,20 +76,29 @@
     "@angular/cli": "^20.3.8",
     "@angular/compiler-cli": "^20.3.9",
     "@angular/language-service": "^20.3.9",
-    "@playwright/test": "^1.58.2",
     "@schematics/angular": "20.3.8",
-    "@tailwindcss/postcss": "^4.1.16",
-    "@types/jasmine": "~5.1.0",
     "@types/node": "^24.10.0",
     "@typescript-eslint/utils": "^8.46.3",
-    "jasmine-core": "~5.4.0",
-    "karma": "~6.4.0",
-    "karma-chrome-launcher": "~3.2.0",
-    "karma-coverage": "~2.2.0",
-    "karma-jasmine": "~5.1.0",
-    "karma-jasmine-html-reporter": "~2.1.0",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^4.1.16",
+    "angular-eslint": "^20.5.1",
+    "baseline-browser-mapping": "^2.9.19",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.8",
+    "lint-staged": "^16.2.6",
+    "ng-packagr": "^20.3.0",
+    "prettier": "^3.6.2",
+    "prettier-plugin-organize-imports": "^4.2.0",
+    "stylelint": "^16.25.0",
+    "stylelint-config-standard-scss": "^16.0.0",
+    "ts-node": "^10.9.2",
     "typescript": "~5.9.2"
+  },
+  "engines": {
+    "node": "^22.18.0"
+  },
+  "lint-staged": {
+    "*.{ts,html,scss,json,md}": "prettier --write",
+    "*.{ts,html}": [
+      "node -e \"require('child_process').execSync('ng lint', {stdio: 'inherit'})\""
+    ]
   }
 }

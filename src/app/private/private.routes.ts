@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
-import { TceAuthenticationPrivateGuard, TceAuthorizationPrivateGuard } from '@tce/tce-proxy';
-import { PrivateComponent } from './private.component';
+import { ROTAS } from '../models/constants/rotas.constants';
 
 export const privateRoutes: Routes = [
   {
@@ -10,21 +9,46 @@ export const privateRoutes: Routes = [
       {
         path: '',
         pathMatch: 'full',
-        redirectTo: "home",
+        redirectTo: ROTAS.HOME,
       },
       {
-          path: 'home',
-          loadComponent: () => import('./features/home/home.component').then((c) => c.HomeComponent),
+        path: ROTAS.HOME,
+        loadComponent: () =>
+          import('./features/home/home.component').then((m) => m.HomeComponent),
+        data: {
+          tceBreadCrumb: {
+            nome: 'Home',
+            icone: 'pi pi-send text-primary',
+            descricao: 'Página inicial do sistema de monitoramento de indisponibilidade',
+          },
+        },
       },
       {
-        path: 'servicos',
-        loadChildren: () => import('./features/servicos/servicos.routes').then((r) => r.servicosRoutes),
+        path: ROTAS.SERVICOS,
+        loadComponent: () =>
+          import('./features/servicos/servico-list/servico-list.component').then(
+            (m) => m.ServicoListComponent
+          ),
+        data: {
+          tceBreadCrumb: {
+            nome: 'Serviços Monitorados',
+            icone: 'pi pi-send text-primary',
+            descricao: 'Página de gerenciamento dos serviços monitorados pelo sistema',
+          },
+        },
       },
       {
-        path: 'relatorios',
-        loadChildren: () => import('./features/relatorios/relatorios.routes').then((r) => r.relatoriosRoutes),
+        path: ROTAS.RELATORIOS,
+        loadComponent: () =>
+          import('./features/relatorios/consulta-admin/consulta-admin.component').then((m) => m.ConsultaAdminComponent),
+        data: {
+          tceBreadCrumb: {
+            nome: 'Relatórios do Administrador',
+            icone: 'pi pi-send text-primary',
+            descricao: 'Página de consulta de relatórios do administrador',
+          },
+        },
       }
-    ]
-  }
- 
+    ],
+  },
 ];

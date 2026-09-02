@@ -1,0 +1,11 @@
+<div class="flex justify-end pb-4 -mt-20 mb-5 gap-2">
+  <p-button label="Voltar" icon="pi pi-arrow-left" (click)="voltar()"></p-button>
+  <p-selectButton
+    [options]="routeOptions"
+    [(ngModel)]="selectedRoute"
+    optionLabel="label"
+    optionValue="value"
+    (ngModelChange)="onRouteChange($event)"
+  ></p-selectButton>
+</div>
+<router-outlet></router-outlet>

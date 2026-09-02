@@ -1,9 +1,10 @@
 export const environment = {
   production: false,
-  nome: 'desenvolvimento',
-  apiUrl: 'https://localhost:51095/api',
-  redirectUrl: 'http://localhost:4200',
-  sistema: 'PRT_SRV',
+  sistema: 'TI-A',
+  redirectUrl: '',
   routerSuccess: { private: 'private', public: 'public' },
   routerError: 'error',
+  apiUrlPortalServicos: '',
+  apiUrlMonitoramento: '',
+  apiUrlPassivosFuncionais: '',
 };

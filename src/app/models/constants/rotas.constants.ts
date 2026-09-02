@@ -1,6 +1,9 @@
 export const ROTAS = {
   PRIVATE: 'private',
   LOGIN: 'login',
+  HOME: 'home',
+  SERVICOS: 'servicos',
+  RELATORIOS: 'relatorios',
   EXEMPLO_LIB_TCE_HTTP: 'exemplos-lib-tce-http',
   EXEMPLO_LIB_TCE_UTILS: 'exemplos-lib-tce-utils',
   EXEMPLO_LIB_TCE_COMPONENTS: 'exemplos-lib-tce-components',

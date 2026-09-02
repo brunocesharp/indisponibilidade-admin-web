@@ -24,7 +24,7 @@ export const appConfig: ApplicationConfig = {
         incluirMensagemQueryParamsNoRedirecionamentoQuandoNaoAutorizado: false,
         urlRedirecionamentoQuandoNaoAutorizado: undefined,
         rotaRedirecionamentoQuandoNaoAutorizado: ['login'],
-        incluirInterceptorPublico: false,
+        incluirInterceptorPublico: true,
         rotasParaDesconsiderarNoInterceptorPublico: [],
       },
       environment

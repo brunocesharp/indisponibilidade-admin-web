@@ -1,12 +1,10 @@
 import { Routes } from '@angular/router';
-import { TceAuthenticationPrivateGuard, TceAuthorizationPrivateGuard } from '@tce/tce-proxy';
+import {
+  TceAuthenticationPrivateGuard,
+  TceAuthenticationPublicGuard,
+  TceAuthorizationPrivateGuard,
+} from '@tce/tce-proxy';
 
-/**
- * Rotas do Portal Administrativo.
- * Todas as features exigem autenticação SSO; as administrativas exigem
- * também o perfil PRT_SRV_ADMINISTRADORES (TceAuthorizationPrivateGuard).
- * Features lazy (ex.: /servicos na Entrega 1) serão adicionadas aqui.
- */
 export const routes: Routes = [
   {
     path: '',
@@ -20,12 +18,17 @@ export const routes: Routes = [
     canActivateChild: [TceAuthenticationPrivateGuard, TceAuthorizationPrivateGuard],
   },
   {
-    path: 'login',
-    loadComponent: () => import('./login/login.component').then((c) => c.LoginComponent),
+    path: 'public',
+    loadChildren: () => import('./public/public.routes').then((m) => m.publicRoutes),
+    canActivate: [TceAuthenticationPublicGuard],
+    canActivateChild: [TceAuthenticationPublicGuard],
   },
   {
-    path: 'acesso-negado',
-    loadComponent: () =>
-      import('./acesso-negado/acesso-negado.component').then((c) => c.AcessoNegadoComponent),
-  }
+    path: 'login',
+    loadComponent: () => import('./login/login.component').then((m) => m.LoginComponent),
+  },
+  {
+    path: '**',
+    loadComponent: () => import('@tce/tce-components').then((m) => m.TceNaoEncontradoComponent),
+  },
 ];

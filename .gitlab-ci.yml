@@ -1,0 +1,37 @@
+# =================================================================
+# = IMPORTS
+# =================================================================
+include:
+  - project: devsecops/templates_ci/templates_deploy
+    file: /ci-template.yml
+    ref: v1.0.0-d
+
+# =================================================================
+# = VARIÁVEIS GERAIS
+# =================================================================
+
+variables:
+  SISTEMA: 'template-angular'
+  APP_TECHNOLOGY: 'angular'
+  NODE_IMAGE: 'node:22.18.0-bullseye'
+  ANGULAR_VERSION: 'angular/cli@20.3.8'
+  DEPLOY_METHOD: 'apache'
+
+# =================================================================
+# = FLUXOO
+# =================================================================
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "v20"'
+      variables:
+        TENABLE_URL: 'https://template-angular-v20.tce.mg.gov.br/'
+        BUILD_COMMAND: 'build:hml'
+        DEPLOY_RUNNER: 'lnxwebpce01hml'
+        ANGULAR_DEPLOYS: >
+          [
+            {
+            "DEPLOY_PATH": "Deployments/HML/browser",
+            "TARGET_PATH": "/var/www/template-angular-v20"
+            }
+          ]
