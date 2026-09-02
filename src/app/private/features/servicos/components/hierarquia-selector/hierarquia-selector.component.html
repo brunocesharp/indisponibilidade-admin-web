@@ -1,21 +1,54 @@
 <div class="flex flex-col gap-1">
-  <label for="pais" class="font-medium">Serviços pai (hierarquia)</label>
-  <p-multiSelect
-    inputId="pais"
-    [options]="opcoes"
-    [ngModel]="selecionados"
-    (ngModelChange)="onChange($event)"
-    optionLabel="nome"
-    optionValue="id"
-    [filter]="true"
-    [disabled]="disabled"
-    placeholder="Selecione um ou mais serviços pai"
-    emptyMessage="Nenhum serviço ativo disponível como pai"
-    styleClass="w-full"
-  >
-    <ng-template let-servico pTemplate="item">
-      <span>{{ servico.sigla }} — {{ servico.nome }}</span>
-    </ng-template>
-  </p-multiSelect>
-  <small class="text-gray-500">Um serviço pode ter múltiplos pais.</small>
+  <label class="font-medium">
+    Serviços Pai <span class="text-gray-400 font-normal">(opcional)</span>
+  </label>
+
+  <div class="flex flex-wrap gap-2 border border-gray-300 rounded-md p-2 min-h-[44px] max-h-[120px] overflow-y-auto">
+    @if (paisSelecionados.length === 0) {
+      <span class="text-gray-400 text-sm">Nenhum pai selecionado</span>
+    }
+    @for (pai of paisSelecionados; track pai.id) {
+      <span class="inline-flex items-center gap-1 bg-blue-50 text-blue-700 rounded-full px-2 py-1 text-xs font-medium">
+        {{ pai.sigla }}
+        @if (!disabled) {
+          <button
+            type="button"
+            class="leading-none text-sm"
+            [attr.aria-label]="'Remover ' + pai.sigla"
+            (click)="remover(pai.id)"
+          >
+            ×
+          </button>
+        }
+      </span>
+    }
+  </div>
+
+  <div class="flex gap-2">
+    <p-select
+      class="flex-1"
+      [options]="opcoesDisponiveis"
+      [(ngModel)]="idParaAdicionar"
+      optionLabel="nome"
+      optionValue="id"
+      [filter]="true"
+      [disabled]="disabled"
+      placeholder="Adicionar serviço pai..."
+      emptyMessage="Nenhum serviço ativo disponível como pai"
+      styleClass="w-full"
+    >
+      <ng-template let-servico pTemplate="item">
+        <span>{{ servico.sigla }} — {{ servico.nome }}</span>
+      </ng-template>
+    </p-select>
+    <p-button
+      label="Adicionar"
+      severity="secondary"
+      [text]="true"
+      [disabled]="disabled || idParaAdicionar == null"
+      (onClick)="adicionar()"
+    ></p-button>
+  </div>
+
+  <small class="text-gray-500">Um serviço pode ter múltiplos pais na hierarquia.</small>
 </div>

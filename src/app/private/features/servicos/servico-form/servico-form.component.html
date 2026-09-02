@@ -3,14 +3,14 @@
   (visibleChange)="onVisibleChange($event)"
   [modal]="true"
   [style]="{ width: '640px' }"
-  [header]="modo === 'incluir' ? 'Incluir serviço' : 'Editar serviço'"
+  [header]="modo === 'incluir' ? 'Incluir Serviço no Monitoramento' : 'Editar Serviço — ' + (servico?.sigla ?? '')"
   [draggable]="false"
   [resizable]="false"
 >
   <form [formGroup]="form" class="flex flex-col gap-4" (ngSubmit)="onSubmit()">
     @if (modo === 'incluir') {
       <div class="flex flex-col gap-1">
-        <label for="sistema" class="font-medium">Sistema (inventário do Portal)</label>
+        <label for="sistema" class="font-medium">Sistema <span class="text-red-600">*</span></label>
         <p-select
           inputId="sistema"
           [options]="disponiveis"
@@ -18,11 +18,12 @@
           optionLabel="nome"
           optionValue="codSistema"
           [filter]="true"
-          placeholder="Selecione o sistema"
+          placeholder="Selecione um sistema do inventário..."
           emptyMessage="Nenhum sistema disponível para inclusão"
           styleClass="w-full"
           (onChange)="onSistemaSelecionado($event.value)"
         ></p-select>
+        <small class="text-gray-400">Exibe apenas sistemas ainda não incluídos no monitoramento.</small>
       </div>
     } @else {
       <div class="flex flex-col gap-1">
@@ -32,7 +33,7 @@
     }
 
     <div class="flex flex-col gap-1">
-      <label for="url" class="font-medium">URL do healthcheck</label>
+      <label for="url" class="font-medium">URL do Healthcheck <span class="text-red-600">*</span></label>
       <input
         id="url"
         type="text"
@@ -43,6 +44,8 @@
       />
       @if (urlInvalida) {
         <small class="text-red-600">{{ mensagemUrl }}</small>
+      } @else {
+        <small class="text-gray-400">Deve retornar status HTTP entre 200 e 204. O endpoint será validado ao salvar.</small>
       }
     </div>
 
@@ -56,8 +59,7 @@
   <ng-template pTemplate="footer">
     <p-button label="Cancelar" severity="secondary" [text]="true" (onClick)="onCancelar()"></p-button>
     <p-button
-      label="Salvar"
-      icon="pi pi-check"
+      [label]="modo === 'incluir' ? 'Confirmar Inclusão' : 'Salvar Alterações'"
       [disabled]="form.invalid"
       (onClick)="onSubmit()"
     ></p-button>
