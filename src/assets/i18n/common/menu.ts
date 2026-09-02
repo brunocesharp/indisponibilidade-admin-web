@@ -1,8 +1,8 @@
 export const Menu = {
   MENU: {
-    MENU001: 'TCE HTTP',
-    MENU002: 'TCE UTILS',
-    MENU003: 'Pipes',
+    MENU001: 'Gerenciamento de Serviços',
+    MENU002: 'Relatórios',
+    MENU003: 'Dashboard',
     MENU004: 'Services',
     MENU005: 'Directives',
     MENU006: 'TCE COMPONENTS',

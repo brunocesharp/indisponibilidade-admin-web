@@ -18,12 +18,6 @@ export const routes: Routes = [
     canActivateChild: [TceAuthenticationPrivateGuard, TceAuthorizationPrivateGuard],
   },
   {
-    path: 'public',
-    loadChildren: () => import('./public/public.routes').then((m) => m.publicRoutes),
-    canActivate: [TceAuthenticationPublicGuard],
-    canActivateChild: [TceAuthenticationPublicGuard],
-  },
-  {
     path: 'login',
     loadComponent: () => import('./login/login.component').then((m) => m.LoginComponent),
   },

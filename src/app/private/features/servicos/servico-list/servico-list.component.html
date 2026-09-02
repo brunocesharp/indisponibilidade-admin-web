@@ -1,9 +1,4 @@
 <section class="flex flex-col gap-4">
-  <header class="flex items-center justify-between">
-    <h1 class="text-2xl font-semibold">Serviços monitorados</h1>
-    <p-button label="Incluir serviço" icon="pi pi-plus" (onClick)="abrirInclusao()"></p-button>
-  </header>
-
   <p-table
     [value]="(state.servicos$ | async) ?? []"
     [loading]="(state.carregando$ | async) ?? false"
